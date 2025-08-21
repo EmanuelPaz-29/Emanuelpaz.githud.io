@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Proceso de Diseño de Software</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent1: #f72585;
+            --accent2: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --gradient-reverse: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-image: 
+                radial-gradient(#4362ee28 1px, transparent 1px),
+                radial-gradient(#4362ee28 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            transform: rotate(30deg);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            font-weight: 300;
+        }
+        
+        .infographic-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .info-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .info-card:nth-child(2) {
+            border-left-color: var(--accent1);
+        }
+        
+        .info-card:nth-child(3) {
+            border-left-color: var(--accent2);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .info-card:nth-child(2) .icon {
+            background: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+        
+        .info-card:nth-child(3) .icon {
+            background: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .card-content {
+            color: #444;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .card-content li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .card-content li:hover {
+            transform: translateX(5px);
+        }
+        
+        .card-content li:before {
+            content: "→";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .info-card:nth-child(2) .card-content li:before {
+            color: var(--accent1);
+        }
+        
+        .info-card:nth-child(3) .card-content li:before {
+            color: var(--accent2);
+        }
+        
+        .card-content li:hover:before {
+            transform: translateX(3px);
+        }
+        
+        .phase-number {
+            background: var(--secondary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .workflow {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .workflow::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .workflow-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .workflow-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 50px 0;
+        }
+        
+        .process-steps:before {
+            content: "";
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient);
+            z-index: 1;
+            border-radius: 3px;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 16%;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 9px var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover .step-circle {
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 12px var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .step:nth-child(2) .step-circle {
+            background: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 9px #f72585;
+        }
+        
+        .step:nth-child(3) .step-circle {
+            background: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 9px #4cc9f0;
+        }
+        
+        .step:nth-child(4) .step-circle {
+            background: linear-gradient(135deg, #7209b7 0%, #560bad 100%);
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 9px #7209b7;
+        }
+        
+        .step:nth-child(5) .step-circle {
+            background: linear-gradient(135deg, #f9c74f 0%, #f9844a 100%);
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 9px #f9c74f;
+        }
+        
+        .step:nth-child(6) .step-circle {
+            background: linear-gradient(135deg, #43aa8b 0%, #4d908e 100%);
+            box-shadow: 0 0 0 6px var(--card-bg), 0 0 0 9px #43aa8b;
+        }
+        
+        .step-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .step-description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 16px;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer p:last-child {
+            margin-bottom: 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .process-steps {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .process-steps:before {
+                display: none;
+            }
+            
+            .step {
+                width: 45%;
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .infographic-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .step {
+                width: 100%;
+            }
+            
+            .workflow {
+                padding: 30px 20px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            background: rgba(67, 97, 238, 0.15);
+            color: var(--primary);
+        }
+        
+        .info-card:nth-child(2) .badge {
+            background: rgba(247, 37, 133, 0.15);
+            color: #f72585;
+        }
+        
+        .info-card:nth-child(3) .badge {
+            background: rgba(76, 201, 240, 0.15);
+            color: #4cc9f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Proceso de Diseño de Software</h1>
+        <p>Una guía visual de las etapas y mejores prácticas en el diseño de sistemas software</p>
+    </div>
+    
+    <div class="infographic-container">
+        <div class="info-card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="card-title">Análisis de Requisitos</h2>
+            </div>
+            <div class="card-content">
+                <p>Fase inicial donde se recopilan y analizan las necesidades del cliente y usuarios:</p>
+                <ul>
+                    <li><span class="badge">Esencial</span>Identificación de stakeholders</li>
+                    <li><span class="badge">Esencial</span>Recopilación de requisitos funcionales y no funcionales</li>
+                    <li><span class="badge">Importante</span>Análisis de viabilidad técnica y económica</li>
+                    <li><span class="badge">Crítico</span>Definición del alcance del proyecto</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-sitemap"></i>
+                </div>
+                <h2 class="card-title">Diseño Arquitectónico</h2>
+            </div>
+            <div class="card-content">
+                <p>Definición de la estructura general del sistema:</p>
+                <ul>
+                    <li><span class="badge">Técnico</span>Patrones arquitectónicos (MVC, Microservicios, etc.)</li>
+                    <li><span class="badge">Estructural</span>Componentes del sistema y sus relaciones</li>
+                    <li><span class="badge">Tecnológico</span>Tecnologías y frameworks a utilizar</li>
+                    <li><span class="badge">Estratégico</span>Estrategias de escalabilidad y mantenimiento</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h2 class="card-title">Diseño Detallado</h2>
+            </div>
+            <div class="card-content">
+                <p>Especificación detallada de cada componente:</p>
+                <ul>
+                    <li><span class="badge">UML</span>Diagramas de clases y secuencia</li>
+                    <li><span class="badge">BD</span>Diseño de base de datos y esquemas</li>
+                    <li><span class="badge">UI/UX</span>Interfaces de usuario y experiencia de usuario</li>
+                    <li><span class="badge">Algoritmos</span>Algoritmos y estructuras de datos</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="workflow">
+        <h2 class="workflow-title">Flujo del Proceso de Diseño de Software</h2>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-circle">1</div>
+                <div class="step-title">Requisitos</div>
+                <div class="step-description">Análisis de necesidades</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">2</div>
+                <div class="step-title">Arquitectura</div>
+                <div class="step-description">Diseño global del sistema</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">3</div>
+                <div class="step-title">Detallado</div>
+                <div class="step-description">Especificación componentes</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">4</div>
+                <div class="step-title">Implementación</div>
+                <div class="step-description">Desarrollo del código</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">5</div>
+                <div class="step-title">Pruebas</div>
+                <div class="step-description">Verificación y validación</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">6</div>
+                <div class="step-title">Despliegue</div>
+                <div class="step-description">Instalación en producción</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="infographic-container">
+        <div class="info-card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h2 class="card-title">Principios de Diseño</h2>
+            </div>
+            <div class="card-content">
+                <p>Directrices fundamentales para un diseño de calidad:</p>
+                <ul>
+                    <li><span class="badge">SOLID</span>Principios de diseño orientado a objetos</li>
+                    <li><span class="badge">DRY</span>Don't Repeat Yourself (No te repitas)</li>
+                    <li><span class="badge">KISS</span>Keep It Simple, Stupid (Mantenlo simple)</li>
+                    <li><span class="badge">YAGNI</span>You Aren't Gonna Need It (No lo necesitarás)</li>
+                    <li><span class="badge">Arquitectura</span>Cohesión alta y acoplamiento bajo</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h2 class="card-title">Herramientas Comunes</h2>
+            </div>
+            <div class="card-content">
+                <p>Software utilizado en el proceso de diseño:</p>
+                <ul>
+                    <li><span class="badge">Modelado</span>UML: Lenguaje Unificado de Modelado</li>
+                    <li><span class="badge">UI</span>Figma: Diseño de interfaces</li>
+                    <li><span class="badge">Diagramas</span>Visual Paradigm: Herramienta de modelado</li>
+                    <li><span class="badge">Gratuito</span>Draw.io: Diagramas y flujos</li>
+                    <li><span class="badge">Colaboración</span>Lucidchart: Diagramación colaborativa</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <h2 class="card-title">Buenas Prácticas</h2>
+            </div>
+            <div class="card-content">
+                <p>Recomendaciones para un diseño exitoso:</p>
+                <ul>
+                    <li><span class="badge">Metodología</span>Diseño iterativo e incremental</li>
+                    <li><span class="badge">Validación</span>Prototipado rápido para validar ideas</li>
+                    <li><span class="badge">Patrones</span>Patrones de diseño apropiados al contexto</li>
+                    <li><span class="badge">Documentación</span>Documentación clara y concisa</li>
+                    <li><span class="badge">Revisión</span>Revisión del diseño por pares</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2023 - Infografía sobre Proceso de Diseño de Software</p>
+        <p>Esta infografía presenta los conceptos fundamentales del diseño de software de manera visual y comprensible</p>
+    </div>
+</body>
+</html>
